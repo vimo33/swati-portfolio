@@ -119,7 +119,7 @@ h3 { font-size: var(--t-h3);  line-height: 1.1; }
   position: fixed; top: 0; left: 0; right: 0;
   height: 48px;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 var(--gutter);
+  padding: 0 var(--rail);
   background: color-mix(in srgb, var(--paper) 85%, transparent);
   backdrop-filter: saturate(140%) blur(8px);
   -webkit-backdrop-filter: saturate(140%) blur(8px);
@@ -203,7 +203,7 @@ main { padding: 48px 0 0; }
 
 .section-head {
   display: grid;
-  grid-template-columns: var(--s-9) 1fr;
+  grid-template-columns: var(--s-9) 1fr auto;
   gap: var(--s-4);
   align-items: baseline;
   margin-bottom: var(--s-8);
@@ -223,11 +223,11 @@ main { padding: 48px 0 0; }
   font-weight: 600;
 }
 .section-head .meta {
-  margin-left: auto;
   font-size: var(--t-eyebrow);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 /* ======================================================
@@ -1137,59 +1137,78 @@ body { padding-bottom: 48px; }
    ====================================================== */
 
 @media (max-width: 880px) {
-  :root { --rail: 20px; --gutter: 16px; --t-h2: 2rem; --t-h1: 3.4rem; }
+  :root { --rail: 24px; --gutter: 16px; --t-h2: 2rem; --t-h1: 3.4rem; }
+
+  /* Topbar */
   .topbar { font-size: 10px; }
-  .topbar nav { gap: var(--s-4); }
-  .case__no { font-size: 6rem; }
-  .pull blockquote { font-size: 1.5rem; }
-  .pull { grid-template-columns: 32px 1fr; padding: var(--s-5) 0; margin: var(--s-6) 0; }
+  .topbar nav { gap: var(--s-3); }
+
+  /* Hero tags: stack so neither group overflows */
+  .hero__tags { flex-direction: column; gap: var(--s-3); }
+  .hero__tags .right { justify-content: flex-start; }
+
+  /* Hero */
   .hero__role { grid-template-columns: 1fr; gap: var(--s-5); }
   .hero__caret { display: none; }
 
-  /* Index list: drop description column */
-  .index-list a { grid-template-columns: 44px 1fr 60px 20px; }
+  /* Case studies */
+  .case__no { font-size: 6rem; }
+  .pull blockquote { font-size: 1.5rem; }
+  .pull { grid-template-columns: 32px 1fr; padding: var(--s-5) 0; margin: var(--s-6) 0; }
+
+  /* Index list: drop description, keep name + year + arrow */
+  .index-list a { grid-template-columns: 44px 1fr 52px 20px; gap: var(--s-3); }
   .index-list .desc { display: none; }
-  .index-list .name { font-size: 1.15rem; }
+  .index-list .name { font-size: 1.1rem; }
 
   /* Merge diagram: stack vertically */
   .merge { grid-template-columns: 1fr; gap: var(--s-4); }
   .merge .arrow { flex-direction: row; gap: var(--s-3); align-items: center; }
   .merge .arrow .line { flex: 1; height: 1px; width: auto; }
 
-  /* Colophon: stack */
+  /* Colophon */
   .colophon { flex-direction: column; gap: var(--s-2); }
   .colophon .right { flex-wrap: wrap; }
 
-  /* System drawer: hide hint text */
+  /* System drawer: hide hint */
   .system-drawer__tab .hint { display: none; }
 }
 
 @media (max-width: 600px) {
-  /* Topbar: hide full nav, show only anchors to case studies */
+  :root { --rail: 16px; }
+
+  /* Topbar: keep brand + 3 case links + inspect, drop clock */
   .topbar nav a[href="#index"],
   .topbar nav a[href="#system"] { display: none; }
   .topbar .clock { display: none; }
 
-  /* Index list: simpler 3-column grid on narrow screens */
-  .index-list a { grid-template-columns: 36px 1fr 20px; gap: var(--s-3); }
+  /* Index list: 3-col */
+  .index-list a { grid-template-columns: 32px 1fr 18px; gap: var(--s-2); }
   .index-list .year { display: none; }
-  .index-list .name { font-size: 1rem; }
+  .index-list .name { font-size: 0.95rem; }
 
-  /* Spec: single column */
-  .spec { grid-template-columns: 1fr 1fr; }
-
-  /* Section head: keep number + title, allow title to wrap */
-  .section-head { grid-template-columns: 64px 1fr; }
+  /* Section head: hide meta, tighten grid */
+  .section-head { grid-template-columns: 52px 1fr; }
   .section-head .meta { display: none; }
 
-  /* System drawer tab: just num + title */
+  /* System drawer tab */
   .system-drawer__tab { gap: var(--s-3); }
   .system-drawer__tab .num { display: none; }
 
-  /* Timeline: horizontal scroll on very small screens */
-  .timeline__rail { overflow-x: auto; min-width: 480px; }
-  .timeline { overflow-x: hidden; }
+  /* Hero tags: even tighter, hide separators */
+  .hero__tags .sep { display: none; }
+  .hero__tags .left, .hero__tags .right { flex-wrap: wrap; gap: var(--s-3); }
 
-  /* Icons grid: 4 cols */
+  /* Timeline: horizontal scroll */
+  .timeline { overflow-x: hidden; }
+  .timeline__rail { overflow-x: auto; min-width: 480px; }
+
+  /* Icons: 4 cols */
   .icons { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 400px) {
+  /* Topbar: hide all but brand + inspect on very small phones */
+  .topbar nav { display: none; }
+  .topbar .inspect-toggle { display: none; }
 }
